@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Research, Data Analysis & Thesis Support</title>
+<style>
+  :root {
+    --bg-dark: #090d16;
+    --bg-card: #111827;
+    --border-color: #1f2937;
+    --text-main: #f9fafb;
+    --text-muted: #9ca3af;
+    --accent-blue: #3b82f6;
+    --accent-purple: #8b5cf6;
+    --accent-green: #34d399;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    line-height: 1.65;
+    padding: 24px 6% 48px;
+  }
+
+  .container { max-width: 1120px; margin: 0 auto; }
+
+  /* 1. Hero Section */
+  .hero {
+    text-align: center;
+    padding: 48px 16px 56px;
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(59, 130, 246, 0.14);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    color: #60a5fa;
+    padding: 5px 14px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-size: 38px;
+    line-height: 1.25;
+    font-weight: 800;
+    margin-bottom: 16px;
+  }
+  .hero h1 span {
+    background: linear-gradient(90deg, #60a5fa, #a78bfa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero p {
+    color: var(--text-muted);
+    font-size: 16px;
+    max-width: 650px;
+    margin: 0 auto 28px;
+  }
+  .hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+    color: #ffffff;
+    text-decoration: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    display: inline-block;
+  }
+  .btn-outline {
+    background: transparent;
+    color: var(--text-main);
+    border: 1px solid #374151;
+    text-decoration: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    display: inline-block;
+  }
+  .btn-outline:hover { background: #1f2937; }
+
+  /* Section Headings */
+  section { margin-bottom: 52px; }
+  .section-title {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    text-align: center;
+  }
+  .section-sub {
+    color: var(--text-muted);
+    font-size: 14px;
+    text-align: center;
+    margin-bottom: 28px;
+  }
+
+  /* Grids & Cards */
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 20px;
+  }
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 24px;
+    transition: border-color 0.2s;
+  }
+  .card:hover { border-color: var(--accent-blue); }
+  .card-icon {
+    font-size: 26px;
+    margin-bottom: 12px;
+    display: inline-block;
+  }
+  .card h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+  }
+  .card p {
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .tag {
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: rgba(139, 92, 246, 0.14);
+    color: #a78bfa;
+  }
+
+  /* 4. About Instructor */
+  .instructor-card {
+    background: linear-gradient(135deg, #111827, #17153b);
+    border: 1px solid #312e81;
+    border-radius: 16px;
+    padding: 32px;
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .instructor-info { flex: 1; min-width: 240px; }
+  .instructor-info h3 { font-size: 22px; margin-bottom: 6px; }
+  .instructor-role {
+    color: #60a5fa;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .instructor-info p { color: #cbd5e1; font-size: 14px; }
+
+  /* 5. Contact / Footer */
+  .footer {
+    border-top: 1px solid var(--border-color);
+    padding-top: 28px;
+    text-align: center;
+  }
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin: 16px 0;
+  }
+  .contact-links a {
+    color: var(--text-main);
+    text-decoration: none;
+    background: var(--bg-card);
+    border: 1px solid #374151;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+  }
+  .contact-links a:hover { border-color: var(--accent-blue); }
+  .copyright {
+    color: var(--text-muted);
+    font-size: 12px;
+    margin-top: 16px;
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 14px !important; }
+    .hero { padding: 28px 8px 36px; }
+    .hero h1 { font-size: 26px !important; }
+    .grid-3 { grid-template-columns: 1fr !important; gap: 14px; }
+    .instructor-card { padding: 20px; }
+    .btn-primary, .btn-outline { width: 100%; text-align: center; }
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- 1. Hero Section -->
+    <header class="hero">
+      <div class="badge">Research, Data Analysis &amp; Thesis Support</div>
+      <h1>သုတေသနနှင့် စာရင်းအင်းပညာကို<br><span>လွယ်ကူစွာ လေ့လာပါ</span></h1>
+      <p>Research Methodology, Stata, SPSS, Microsoft Office သင်တန်းများနှင့် Thesis အတွက် 1-on-1 Consultation ဝန်ဆောင်မှုများကို Video Class၊ Online Class နဲ့ One-on-One Class ပုံစံများဖြင့် သင်ယူနိုင်ပါသည်။</p>
+      <div class="hero-actions">
+        <a href="courses.html" class="btn-primary">Courses ကြည့်ရန်</a>
+        <a href="programs.html" class="btn-outline">Thesis Consultation ယူရန်</a>
+      </div>
+    </header>
+
+    <!-- 2. What We Offer -->
+    <section id="courses">
+      <h2 class="section-title">အဓိက ဝန်ဆောင်မှုများ</h2>
+      <p class="section-sub">သုတေသနလုပ်ငန်း၊ ကျောင်း Thesis နှင့် ရုံးလုပ်ငန်းခွင်အတွက် လက်တွေ့အသုံးချနိုင်သော သင်တန်းများ</p>
+      <div class="grid-3">
+        <div class="card">
+          <span class="card-icon">📊</span>
+          <h3>Research &amp; Statistics</h3>
+          <p>Proposal ရေးသားနည်း၊ Data Cleaning၊ Descriptive Statistics နှင့် Regression Analysis များကို အခြေခံမှစပြီး လက်တွေ့သင်ကြားပေးပါသည်။</p>
+          <div class="tag-list">
+            <span class="tag">Research Methodology</span>
+            <span class="tag">Stata</span>
+            <span class="tag">SPSS</span>
+          </div>
+        </div>
+        <div class="card">
+          <span class="card-icon">💻</span>
+          <h3>Office Skills for Thesis &amp; Work</h3>
+          <p>Thesis/Report Formatting၊ Data Analysis နှင့် Professional Presentation များ ပြင်ဆင်နိုင်ရန် Office skills များကို စနစ်တကျ သင်ယူနိုင်ပါသည်။</p>
+          <div class="tag-list">
+            <span class="tag">Word</span>
+            <span class="tag">Excel</span>
+            <span class="tag">PowerPoint</span>
+          </div>
+        </div>
+        <div class="card" id="consultation">
+          <span class="card-icon">🎓</span>
+          <h3>1-on-1 Thesis Consultation</h3>
+          <p>Topic ရွေးချယ်ခြင်း၊ Literature Review၊ Stata/SPSS Data Analysis နှင့် Thesis Defense အတွက် သီးသန့် ဆွေးနွေးအကြံပြုပေးပါသည်။</p>
+          <div class="tag-list">
+            <span class="tag">Proposal Review</span>
+            <span class="tag">Data Analysis</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Learning Formats -->
+    <section>
+      <h2 class="section-title">သင်ကြားမှု ပုံစံများ</h2>
+      <p class="section-sub">မိမိအားလပ်ချိန်နှင့် လိုအပ်ချက်အပေါ် မူတည်ပြီး စိတ်ကြိုက် ရွေးချယ်နိုင်ပါသည်</p>
+      <div class="grid-3">
+        <div class="card">
+          <span class="card-icon">▶️</span>
+          <h3>Video Class</h3>
+          <p>အချိန်မရွေး မိမိအားလပ်ချိန်တွင် အေးအေးဆေးဆေး ပြန်လည်ကြည့်ရှု လေ့လာနိုင်သော သင်ခန်းစာများ။</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">🌐</span>
+          <h3>Online Class</h3>
+          <p>သတ်မှတ်ထားသော အချိန်ဇယားအတိုင်း တိုက်ရိုက် မေးမြန်းဆွေးနွေးပြီး သင်ယူနိုင်သော အတန်းများ။</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">🤝</span>
+          <h3>One-on-One Class</h3>
+          <p>မိမိ၏ လိုအပ်ချက်နှင့် Thesis အပေါ် မူတည်ပြီး တစ်ဦးချင်း အသေးစိတ် လမ်းညွှန်သင်ကြားပေးခြင်း။</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. About Instructor -->
+    <section>
+      <div class="instructor-card">
+        <div class="instructor-info">
+          <h3>သင်ကြားသူ / Instructor</h3>
+          <div class="instructor-role">Statistics &amp; Research Methodology Instructor</div>
+          <p>စာရင်းအင်းပညာနှင့် သုတေသန နယ်ပယ်တွင် လက်တွေ့အတွေ့အကြုံရှိပြီး Thesis ရေးသားနေသော ကျောင်းသား/သူများနှင့် ရုံးဝန်ထမ်းများအတွက် နားလည်လွယ်အောင် အဆင့်ဆင့် လမ်းညွှန်သင်ကြားပေးနေပါသည်။</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Contact / Footer -->
+    <footer class="footer">
+      <h3 style="margin-bottom: 6px;">ဆက်သွယ်စုံစမ်းရန်</h3>
+      <p style="color: var(--text-muted); font-size: 13px;">သင်တန်းအပ်နှံခြင်းနှင့် Consultation ရက်စွဲ ချိန်းဆိုရန် အောက်ပါလင့်ခ်များမှ ဆက်သွယ်နိုင်ပါသည်။</p>
+      <div class="contact-links">
+        <a href="https://t.me/your_channel" target="_blank">✈️ Telegram</a>
+        <a href="https://m.me/your_page" target="_blank">💬 Messenger</a>
+        <a href="mailto:your_email@gmail.com">📧 Email</a>
+      </div>
+      <div class="copyright">© 2027 All rights reserved.</div>
+    </footer>
+
+  </div>
+</body>
+</html>

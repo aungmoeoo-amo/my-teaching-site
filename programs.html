@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Programs - 1-on-1 Thesis Consultation</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: #090d16;
+    color: #f9fafb;
+    margin: 0;
+    padding: 24px;
+    min-height: 100vh;
+  }
+  .header { margin-bottom: 24px; }
+  .badge {
+    display: inline-block;
+    background: rgba(59, 130, 246, 0.14);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    color: #60a5fa;
+    padding: 4px 12px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  h2 { margin: 0 0 8px; font-size: 26px; color: #f9fafb; }
+  .subtitle { color: #9ca3af; font-size: 14px; margin: 0; }
+  .controls {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 20px 0 24px;
+  }
+  select, input {
+    background: #111827;
+    color: #fff;
+    border: 1px solid #374151;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 20px;
+  }
+  .card {
+    background: #111827;
+    border: 1px solid #1f2937;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .card:hover { border-color: #3b82f6; }
+  .status {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 99px;
+    margin-bottom: 12px;
+  }
+  .status.available {
+    background: rgba(16, 185, 129, 0.15);
+    color: #34d399;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+  }
+  .status.scheduled {
+    background: rgba(245, 158, 11, 0.15);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+  }
+  .status.completed {
+    background: rgba(107, 114, 128, 0.2);
+    color: #9ca3af;
+    border: 1px solid rgba(107, 114, 128, 0.3);
+  }
+  .date-time { font-size: 15px; font-weight: 600; color: #60a5fa; margin-bottom: 8px; }
+  h3 { font-size: 18px; margin: 0 0 8px; color: #f9fafb; }
+  .notes { color: #9ca3af; font-size: 13px; line-height: 1.5; margin: 0 0 14px; }
+  .meta-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-bottom: 14px;
+    padding-top: 10px;
+    border-top: 1px solid #1f2937;
+  }
+  .fee { font-weight: 700; color: #34d399; }
+  .btn {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    padding: 10px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+  }
+  .btn.book { background: linear-gradient(90deg, #3b82f6, #8b5cf6); color: #fff; }
+  .btn.disabled { background: #1f2937; color: #6b7280; pointer-events: none; }
+  @media (max-width: 600px) {
+    body { padding: 14px !important; }
+    h2 { font-size: 22px !important; }
+    .controls { flex-direction: column; }
+    .controls input, .controls select { width: 100% !important; }
+    .grid { grid-template-columns: 1fr !important; gap: 14px; }
+    .btn { width: 100%; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="header">
+    <span class="badge">1-on-1 Thesis Consultation &amp; Programs</span>
+    <h2>Available Schedule &amp; Booking</h2>
+    <p class="subtitle">သတ်မှတ်ထားသော ရက်စွဲနှင့် အချိန်များကို ရွေးချယ်ပြီး Booking တင်နိုင်ပါသည်။</p>
+  </div>
+
+  <div class="controls">
+    <input type="text" id="search" placeholder="Search topic or date..." oninput="render()">
+    <select id="statusFilter" onchange="render()">
+      <option value="All">All Status</option>
+      <option value="Available">Available</option>
+      <option value="Scheduled">Scheduled (Booked)</option>
+      <option value="Completed">Completed</option>
+    </select>
+  </div>
+
+  <div id="scheduleGrid" class="grid"></div>
+
+  <script>
+    const SHEET_ID = "12ooQQZcx22YPD6dmJPn0zNNxEGmWbvcbeiIVY2U9u5A";
+    const SHEET_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?sheet=Consultations&tqx=out:json`;
+    const BOOKING_LINK = "https://t.me/your_channel";
+
+    let slots = [
+      { date: "2027-01-10 (10:00 AM - 11:00 AM)", topic: "Thesis Proposal & Topic Selection", duration: "1 Hour", fee: "25,000 MMK", status: "Available", notes: "Research gap, objectives နှင့် research questions ဆွေးနွေးခြင်း" },
+      { date: "2027-01-12 (02:00 PM - 03:30 PM)", topic: "Stata/SPSS Data Analysis & Interpretation", duration: "1.5 Hours", fee: "35,000 MMK", status: "Available", notes: "Descriptive stats, regression model နှင့် result interpretation" },
+      { date: "2027-01-14 (07:00 PM - 08:00 PM)", topic: "Research Methodology Review", duration: "1 Hour", fee: "25,000 MMK", status: "Scheduled", notes: "Sampling method နှင့် questionnaire design စစ်ဆေးပေးခြင်း" },
+      { date: "2027-01-16 (10:00 AM - 11:00 AM)", topic: "Thesis Formatting & Defense Slides", duration: "1 Hour", fee: "20,000 MMK", status: "Available", notes: "Word auto TOC, referencing နှင့် PowerPoint slide review" },
+      { date: "2027-01-03 (03:00 PM - 04:00 PM)", topic: "Literature Review Structure", duration: "1 Hour", fee: "25,000 MMK", status: "Completed", notes: "Chapter 2 framework နှင့် citation flow ဆွေးနွေးပြီး" }
+    ];
+
+    function render() {
+      const q = document.getElementById("search").value.toLowerCase();
+      const st = document.getElementById("statusFilter").value;
+
+      const filtered = slots.filter(s => {
+        const matchStatus = st === "All" || s.status.toLowerCase() === st.toLowerCase();
+        const matchQuery = s.topic.toLowerCase().includes(q) || s.date.toLowerCase().includes(q);
+        return matchStatus && matchQuery;
+      });
+
+      document.getElementById("scheduleGrid").innerHTML = filtered.map(s => {
+        const lowerStatus = s.status.toLowerCase();
+        let statusClass = "available";
+        let btnHtml = `<a class="btn book" href="${BOOKING_LINK}" target="_blank">Book This Slot</a>`;
+
+        if (lowerStatus === "scheduled" || lowerStatus === "booked") {
+          statusClass = "scheduled";
+          btnHtml = `<span class="btn disabled">Already Booked</span>`;
+        } else if (lowerStatus === "completed" || lowerStatus === "cancelled") {
+          statusClass = "completed";
+          btnHtml = `<span class="btn disabled">${s.status}</span>`;
+        }
+
+        return `
+          <div class="card">
+            <div>
+              <span class="status ${statusClass}">${s.status}</span>
+              <div class="date-time">📅 ${s.date}</div>
+              <h3>${s.topic}</h3>
+              <p class="notes">${s.notes}</p>
+            </div>
+            <div>
+              <div class="meta-row">
+                <span>⏱ ${s.duration}</span>
+                <span class="fee">${s.fee}</span>
+              </div>
+              ${btnHtml}
+            </div>
+          </div>
+        `;
+      }).join("") || "<p style='color:#9ca3af;'>No schedule found.</p>";
+    }
+
+    render();
+
+    fetch(SHEET_URL)
+      .then(res => res.text())
+      .then(text => {
+        const json = JSON.parse(text.substring(47).slice(0, -2));
+        const rows = json.table.rows;
+        const liveSlots = rows.map(r => ({
+          date: r.c[0]?.f || r.c[0]?.v || "",
+          topic: r.c[3]?.v || "Thesis Consultation",
+          duration: r.c[4]?.v || "1 Hour",
+          fee: r.c[5]?.v || "TBA",
+          status: r.c[6]?.v || "Available",
+          notes: r.c[7]?.v || ""
+        })).filter(s => s.date !== "" || s.topic !== "");
+
+        if (liveSlots.length > 0) {
+          slots = liveSlots;
+          render();
+        }
+      })
+      .catch(err => {
+        console.log("Using fallback schedule data:", err);
+      });
+  </script>
+</body>
+</html>
