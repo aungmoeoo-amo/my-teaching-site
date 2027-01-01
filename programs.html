@@ -13,6 +13,7 @@
     margin: 0;
     padding: 24px;
     min-height: 100vh;
+    overflow-x: hidden;
   }
   .header { margin-bottom: 24px; }
   .badge {
@@ -55,6 +56,9 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    min-width: 0;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
   }
   .card:hover { border-color: #3b82f6; }
   .status {
@@ -135,7 +139,7 @@
 
   <script>
     const SHEET_ID = "12ooQQZcx22YPD6dmJPn0zNNxEGmWbvcbeiIVY2U9u5A";
-    const SHEET_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?sheet=Consultations&tqx=out:json`;
+    const SHEET_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?sheet=Consultations&headers=1&tqx=out:json`;
     const BOOKING_LINK = "https://t.me/your_channel";
 
     let slots = [
@@ -203,7 +207,11 @@
           fee: r.c[5]?.v || "TBA",
           status: r.c[6]?.v || "Available",
           notes: r.c[7]?.v || ""
-        })).filter(s => s.date !== "" || s.topic !== "");
+        })).filter(s =>
+          (s.date !== "" || s.topic !== "") &&
+          s.date.toLowerCase() !== "date" &&
+          s.topic.toLowerCase() !== "topic"
+        );
 
         if (liveSlots.length > 0) {
           slots = liveSlots;
