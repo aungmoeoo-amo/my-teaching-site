@@ -165,7 +165,11 @@
           price: r.c[4]?.v || "",
           desc: r.c[5]?.v || "",
           link: r.c[6]?.v || "#"
-        })).filter(c => c.title !== "");
+         })).filter(c =>
+          c.title !== "" &&
+          c.title.toLowerCase() !== "title" &&
+          c.title.toLowerCase() !== "course name"
+        );
 
         if (liveCourses.length > 0) {
           allCourses = liveCourses;
