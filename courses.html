@@ -13,7 +13,7 @@
     margin: 0;
     padding: 24px;
     min-height: 100vh;
-   overflow-x: hidden;
+    overflow-x: hidden;
   }
   .controls {
     display: flex;
@@ -42,7 +42,7 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    min-width: 0; 
+    min-width: 0;
     word-wrap: break-word;
     overflow-wrap: break-word;
   }
@@ -99,7 +99,7 @@
 
   <script>
     const SHEET_ID = "12ooQQZcx22YPD6dmJPn0zNNxEGmWbvcbeiIVY2U9u5A";
-    const SHEET_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?sheet=Courses&tqx=out:json`;
+    const SHEET_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?sheet=Courses&headers=1&tqx=out:json`;
 
     let allCourses = [
       { title: "Research Methodology", category: "Research", classType: "Video Class / Online Class / One on One Class", duration: "Flexible / Scheduled", price: "TBA", desc: "သုတေသန နည်းစနစ်၊ Proposal ရေးသားနည်းနှင့် Data Collection အခြေခံများ။", link: "https://t.me/your_channel" },
@@ -165,7 +165,7 @@
           price: r.c[4]?.v || "",
           desc: r.c[5]?.v || "",
           link: r.c[6]?.v || "#"
-         })).filter(c =>
+        })).filter(c =>
           c.title !== "" &&
           c.title.toLowerCase() !== "title" &&
           c.title.toLowerCase() !== "course name"
