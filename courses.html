@@ -13,6 +13,7 @@
     margin: 0;
     padding: 24px;
     min-height: 100vh;
+   overflow-x: hidden;
   }
   .controls {
     display: flex;
@@ -41,6 +42,9 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    min-width: 0; 
+    word-wrap: break-word;
+    overflow-wrap: break-word;
   }
   .card:hover { border-color: #3b82f6; }
   .tag {
